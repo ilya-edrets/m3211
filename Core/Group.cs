@@ -28,6 +28,11 @@ namespace Core
                 return new MaxStudentsError { MaxCount = MAX_STUDENTS };
             }
 
+            if(Students.MyAny(x => x.Id == student.Id))
+            {
+                return new StudentAlreadyAdded(student);
+            }
+
             student.Group = this;
             Students.Add(student);
 
@@ -50,6 +55,8 @@ namespace Core
         {
             public int MaxCount { get; set; }
         }
+
+        public sealed class StudentAlreadyAdded(Student student) : AddStudentResultType;
 
         public sealed class SuccessResult : AddStudentResultType { }
 
