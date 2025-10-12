@@ -13,7 +13,7 @@ namespace UnitTests
             // заполняем группу по максимуму
             for (int i = 0; i < 30; i++)
             {
-                var name = new RussianName("", "", "");
+                var name = new RussianName("A", "B", "C");
                 var birthDate = DateTime.Now.AddYears(-18); // 18 лет назад от текущей даты
                 var student = new Student(i, name, birthDate);
                 group.AddStudent(student);
@@ -21,7 +21,7 @@ namespace UnitTests
 
             // act
             // пробуем добавить еще одного студента
-            var lastStudent = new Student(100, new RussianName("", "", ""), DateTime.Now.AddYears(-18));
+            var lastStudent = new Student(100, new RussianName("A", "B", "C"), DateTime.Now.AddYears(-18));
             var result = group.AddStudent(lastStudent);
 
             // assert
